@@ -1,0 +1,15 @@
+CREATE CONSTRAINT case_id IF NOT EXISTS
+FOR (c:Case)
+REQUIRE c.id IS UNIQUE;
+
+CREATE CONSTRAINT court_name IF NOT EXISTS
+FOR (ct:Court)
+REQUIRE ct.name IS UNIQUE;
+
+CREATE CONSTRAINT topic_name IF NOT EXISTS
+FOR (t:Topic)
+REQUIRE t.name IS UNIQUE;
+
+CREATE INDEX case_date IF NOT EXISTS
+FOR (c:Case)
+ON (c.date);
