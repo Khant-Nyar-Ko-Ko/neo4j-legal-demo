@@ -20,7 +20,6 @@ class CaseItem(BaseModel):
     id: int
     title: str
     date: str | None = None
-    court: str | None = None
 
 def _case_must_exist(case_id: int) -> None:
     with driver.session() as session:

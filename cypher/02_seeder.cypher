@@ -1,7 +1,3 @@
-MERGE (sc:Court {name: "Supreme Court"})
-MERGE (ac:Court {name: "Appeal Court"})
-MERGE (dc:Court {name: "District Court"});
-
 MERGE (t1:Topic {name: "Contract"})
 MERGE (t2:Topic {name: "Tort"})
 MERGE (t3:Topic {name: "Property"})
@@ -17,15 +13,6 @@ MERGE
   (c106:Case {id: 106, title: "Landlord v Tenant", date: date("2023-11-02")})
 MERGE (c107:Case {id: 107, title: "State v Witness", date: date("2024-01-12")})
 MERGE (c108:Case {id: 108, title: "Buyer v Seller", date: date("2024-02-10")});
-
-MERGE (c101)-[:IN_COURT]->(dc)
-MERGE (c102)-[:IN_COURT]->(dc)
-MERGE (c103)-[:IN_COURT]->(ac)
-MERGE (c104)-[:IN_COURT]->(dc)
-MERGE (c105)-[:IN_COURT]->(ac)
-MERGE (c106)-[:IN_COURT]->(dc)
-MERGE (c107)-[:IN_COURT]->(sc)
-MERGE (c108)-[:IN_COURT]->(ac);
 
 MERGE (c101)-[:HAS_TOPIC]->(t1)
 MERGE (c101)-[:HAS_TOPIC]->(t5)
