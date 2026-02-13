@@ -10,7 +10,7 @@ from app.queries import (
     CASE_EXISTS_QUERY,
     DIRECT_CITES_QUERY,
     RECOMMEND_2HOP_QUERY,
-    SHORTEST_PATH_TEMPLATE,
+    SHORTEST_PATH_QUERY,
     TOPIC_SIMILAR_CASES_QUERY
 )
 
@@ -62,9 +62,7 @@ def shortest_path(a: int, b: int, max_hops: int = Query(10, ge=1, le=50)):
     _case_must_exist(a)
     _case_must_exist(b)
     with driver.session() as session:
-        # Format the template with validated max_hops since shortestPath
-        # does not support parameterized variable-length bounds
-        query = SHORTEST_PATH_TEMPLATE.format(max_hops=max_hops)
+        query = SHORTEST_PATH_QUERY.format(max_hops=max_hops)
         record = session.run(query, a=a, b=b).single()
         if not record:
             raise HTTPException(status_code=404, detail=f"No path found from case {a} to case {b} within {max_hops} hops")

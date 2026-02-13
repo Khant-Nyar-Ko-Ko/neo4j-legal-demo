@@ -20,7 +20,7 @@ ORDER BY score DESC, r.date DESC
 LIMIT $limit
 """
 
-SHORTEST_PATH_TEMPLATE = """
+SHORTEST_PATH_QUERY = """
 MATCH p = shortestPath(
  (a:Case {{id:$a}})-[:CITES*..{max_hops}]->(b:Case {{id:$b}})
 )
